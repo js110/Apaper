@@ -31,3 +31,17 @@ The experiments were run sequentially on the Apple M1 system recorded in the reg
 
 - `context_linkability.log`: `go test -run '^TestIssuerGatewayContextLinkage$' -count=1 -v` demonstrates a two-record synthetic join when issuer and gateway share the current protocol's context records.
 - `context_hiding_candidate.log`: `go test -run '^TestHiddenContextCandidate$' -count=1 -v` checks an independently implemented base-circuit research candidate. It is not the current manuscript's main protocol, and is not an experimental proof of collusion resistance. See `../安全修订与候选方案.md` for conditions and outstanding work.
+
+
+## Residual spatiotemporal proximity
+
+From `paper_a/event_report`, run the candidate-search self-check and reproduce the sensitivity analysis:
+
+```sh
+python3 experiments/residual_channel.py --selftest
+python3 experiments/residual_channel.py
+```
+
+The simulation uses NumPy and Matplotlib. It samples Poisson arrivals and uniform locations over 25 disjoint synthetic task boxes. For each arrival-rate and window setting, the JSON and log report per-seed candidate statistics and the nearest-time match rate. The 20 independent seeds at each arrival rate are reused across windows. The master seed is 20261130. The figures and results describe simulated arrivals. For runs from the unpacked supplement, pass `--fig-dir figures` to keep regenerated figures within that directory.
+
+The Chinese draft's Figure 13(c) uses the values passed to the gateway in the experiment. For BBS+, add the 40 B plaintext report to the 704 B logged subtotal. For Privacy Pass, the gateway receives 146 B of token and 64 B of nonce. The separate redemption call has 338 B of arguments, including the token and nonce. The 1,496 B logged subtotal counts a 1,158 B envelope that was created outside the timed path and passed to neither call.

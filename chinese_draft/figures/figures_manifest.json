@@ -172,12 +172,12 @@
   "publisher_requirements": "PENDING — target journal not yet chosen"
  },
  "fig11_nonsnark_baseline": {
-  "caption_zh": "图 13 两条匿名非零知识基线与零知识臂的四臂对照：分角色耗时、网关侧代价与单份提交通信量。",
+  "caption_zh": "图 13 四臂对照中的分角色耗时、网关侧代价与网关入口提交分量。",
   "raw_data": [
    "experiments/nonsnark_baseline.log"
   ],
   "transformations": [
-   "ns→ms；均值与样本标准差 ddof=1，n=30；(a) 参与者侧为请求签名与出示导出（BBS+）或盲化与令牌合成（Privacy Pass）之和；字节数取日志恒定整数"
+   "ns→ms；均值与样本标准差 ddof=1，n=30；(a) 参与者侧为请求签名与出示导出（BBS+）或盲化与令牌合成（Privacy Pass）之和；网关入口按原型实际调用参数计数：BBS+ 增计明文 40 B，Privacy Pass 只计令牌与 nonce"
   ],
   "uncertainty": "样本标准差，n=30；字节数为确定性计数",
   "encoding_notes": "零基线柱状/堆叠条；三面板量程各自独立且 (a) 不含零知识臂，量程差异已在图注与脚注声明；每柱直接标注数值；(b) 叠加逐次原始测量；颜色非唯一线索",
@@ -187,5 +187,17 @@
   "png_dpi": 400,
   "pdf_fonttype": 42,
   "publisher_requirements": "PENDING — target journal not yet chosen"
+ },
+ "fig14_residual_channel": {
+  "caption_zh": "图 14 合成到达过程的时空邻近敏感性分析",
+  "raw_data": [
+   "experiments/residual_channel.json",
+   "experiments/residual_channel.log"
+  ],
+  "transformations": [
+   "按网格及时间半窗筛选候选，按绝对时差选取首选候选"
+  ],
+  "uncertainty": "20 个独立种子的样本标准差",
+  "encoding_notes": "λ 为全域报告到达率；时差半窗 1–300 s；同一 λ 和种子共用到达样本。"
  }
 }

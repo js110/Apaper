@@ -186,7 +186,7 @@ def fig_binding():
     alabel(ax, 6.05, 1.62, "h", fs=7.4, color=GREEN)
 
     fig.text(0.02, 0.035,
-             "式(4)—式(7) 共用同一个秘密 s；上下文 c 由网关从实际收到的信封字节重构，"
+             "式(4)、式(6)与式(7) 共用秘密 s；上下文 c 由网关从实际收到的信封字节重构，"
              "故式(6) 的回执验证把绑定延伸到本次提交的内容。",
              fontsize=7.8, color=GREY, ha="left", va="bottom")
     export(fig, "fig_binding",

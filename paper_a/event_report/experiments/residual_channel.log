@@ -1,0 +1,76 @@
+residual_channel: issuer/gateway collusion residual spatiotemporal-proximity channel
+SYNTHETIC sensitivity analysis (Poisson arrivals, uniform events, 5x5 task grid); NOT real trajectories.
+generated_utc=2026-11-30T03:52:08Z python=3.9.6 numpy=2.0.2
+model: domain=1000x1000 grid=5x5 cells=25 cell=200x200 T=3600s
+       tauI_i=t_i, tauG_i=t_i+delta_i, delta~U[0.3,1.0]s; event uniform, task=containing cell
+       C_i={j: same cell and |tauG_j-tauI_i|<=W}; top1=argmin|tauG_j-tauI_i| (tie: earliest tauG)
+       true pairing j(i)=i held by challenger only; h and N not visible to the adversary
+       all arrivals accepted; no wrap-around, no edge correction
+master_seed=20261130 reps=20 seed_entropy=[master_seed, lambda_index, rep] (numpy SeedSequence)
+lambdas_per_s=[0.05, 0.1, 0.2, 0.5, 1.0, 2.0] windows_s=[1, 2, 5, 10, 30, 60, 120, 300]
+stats: mean +- sample sd (ddof=1) across seeds; median|C| computed per seed then averaged
+
+lambda[/s] W[s] n=records mean|C| median|C| unique_fraction top1_match_rate
+lambda=0.05  W=1    n=   177.7+-15.6   mean|C|=   1.003+-0.006   median|C|=   1.00+-0.00   unique_fraction=0.9966+-0.0058 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=2    n=   177.7+-15.6   mean|C|=   1.005+-0.007   median|C|=   1.00+-0.00   unique_fraction=0.9946+-0.0071 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=5    n=   177.7+-15.6   mean|C|=   1.015+-0.011   median|C|=   1.00+-0.00   unique_fraction=0.9851+-0.0106 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=10   n=   177.7+-15.6   mean|C|=   1.034+-0.014   median|C|=   1.00+-0.00   unique_fraction=0.9663+-0.0140 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=30   n=   177.7+-15.6   mean|C|=   1.103+-0.029   median|C|=   1.00+-0.00   unique_fraction=0.9006+-0.0266 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=60   n=   177.7+-15.6   mean|C|=   1.222+-0.049   median|C|=   1.00+-0.00   unique_fraction=0.8016+-0.0409 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=120  n=   177.7+-15.6   mean|C|=   1.438+-0.076   median|C|=   1.00+-0.00   unique_fraction=0.6409+-0.0537 top1_match_rate=0.9980+-0.0034
+lambda=0.05  W=300  n=   177.7+-15.6   mean|C|=   2.115+-0.168   median|C|=   2.00+-0.00   unique_fraction=0.3173+-0.0615 top1_match_rate=0.9980+-0.0034
+
+lambda=0.1   W=1    n=   366.8+-16.1   mean|C|=   1.009+-0.006   median|C|=   1.00+-0.00   unique_fraction=0.9915+-0.0057 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=2    n=   366.8+-16.1   mean|C|=   1.018+-0.011   median|C|=   1.00+-0.00   unique_fraction=0.9827+-0.0103 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=5    n=   366.8+-16.1   mean|C|=   1.043+-0.013   median|C|=   1.00+-0.00   unique_fraction=0.9576+-0.0126 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=10   n=   366.8+-16.1   mean|C|=   1.080+-0.017   median|C|=   1.00+-0.00   unique_fraction=0.9217+-0.0171 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=30   n=   366.8+-16.1   mean|C|=   1.242+-0.039   median|C|=   1.00+-0.00   unique_fraction=0.7831+-0.0292 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=60   n=   366.8+-16.1   mean|C|=   1.474+-0.065   median|C|=   1.00+-0.00   unique_fraction=0.6208+-0.0325 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=120  n=   366.8+-16.1   mean|C|=   1.947+-0.090   median|C|=   2.00+-0.00   unique_fraction=0.3854+-0.0311 top1_match_rate=0.9944+-0.0033
+lambda=0.1   W=300  n=   366.8+-16.1   mean|C|=   3.302+-0.147   median|C|=   3.00+-0.00   unique_fraction=0.0972+-0.0177 top1_match_rate=0.9944+-0.0033
+
+lambda=0.2   W=1    n=   716.8+-26.4   mean|C|=   1.016+-0.006   median|C|=   1.00+-0.00   unique_fraction=0.9844+-0.0054 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=2    n=   716.8+-26.4   mean|C|=   1.031+-0.010   median|C|=   1.00+-0.00   unique_fraction=0.9699+-0.0090 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=5    n=   716.8+-26.4   mean|C|=   1.077+-0.016   median|C|=   1.00+-0.00   unique_fraction=0.9266+-0.0145 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=10   n=   716.8+-26.4   mean|C|=   1.156+-0.019   median|C|=   1.00+-0.00   unique_fraction=0.8567+-0.0141 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=30   n=   716.8+-26.4   mean|C|=   1.471+-0.034   median|C|=   1.00+-0.00   unique_fraction=0.6212+-0.0244 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=60   n=   716.8+-26.4   mean|C|=   1.932+-0.063   median|C|=   2.00+-0.00   unique_fraction=0.3918+-0.0277 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=120  n=   716.8+-26.4   mean|C|=   2.864+-0.102   median|C|=   3.00+-0.00   unique_fraction=0.1528+-0.0199 top1_match_rate=0.9904+-0.0037
+lambda=0.2   W=300  n=   716.8+-26.4   mean|C|=   5.540+-0.219   median|C|=   5.15+-0.37   unique_fraction=0.0119+-0.0048 top1_match_rate=0.9904+-0.0037
+
+lambda=0.5   W=1    n=  1805.2+-40.8   mean|C|=   1.038+-0.004   median|C|=   1.00+-0.00   unique_fraction=0.9630+-0.0045 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=2    n=  1805.2+-40.8   mean|C|=   1.076+-0.007   median|C|=   1.00+-0.00   unique_fraction=0.9268+-0.0068 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=5    n=  1805.2+-40.8   mean|C|=   1.196+-0.012   median|C|=   1.00+-0.00   unique_fraction=0.8207+-0.0108 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=10   n=  1805.2+-40.8   mean|C|=   1.391+-0.021   median|C|=   1.00+-0.00   unique_fraction=0.6742+-0.0140 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=30   n=  1805.2+-40.8   mean|C|=   2.195+-0.048   median|C|=   2.00+-0.00   unique_fraction=0.3046+-0.0141 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=60   n=  1805.2+-40.8   mean|C|=   3.393+-0.061   median|C|=   3.00+-0.00   unique_fraction=0.0922+-0.0076 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=120  n=  1805.2+-40.8   mean|C|=   5.753+-0.104   median|C|=   5.70+-0.47   unique_fraction=0.0101+-0.0023 top1_match_rate=0.9762+-0.0025
+lambda=0.5   W=300  n=  1805.2+-40.8   mean|C|=  12.533+-0.267   median|C|=  12.50+-0.51   unique_fraction=0.0001+-0.0003 top1_match_rate=0.9762+-0.0025
+
+lambda=1     W=1    n=  3591.6+-58.3   mean|C|=   1.080+-0.005   median|C|=   1.00+-0.00   unique_fraction=0.9236+-0.0040 top1_match_rate=0.9497+-0.0036
+lambda=1     W=2    n=  3591.6+-58.3   mean|C|=   1.161+-0.007   median|C|=   1.00+-0.00   unique_fraction=0.8509+-0.0062 top1_match_rate=0.9497+-0.0036
+lambda=1     W=5    n=  3591.6+-58.3   mean|C|=   1.398+-0.013   median|C|=   1.00+-0.00   unique_fraction=0.6724+-0.0092 top1_match_rate=0.9497+-0.0036
+lambda=1     W=10   n=  3591.6+-58.3   mean|C|=   1.797+-0.021   median|C|=   2.00+-0.00   unique_fraction=0.4535+-0.0107 top1_match_rate=0.9497+-0.0036
+lambda=1     W=30   n=  3591.6+-58.3   mean|C|=   3.385+-0.048   median|C|=   3.00+-0.00   unique_fraction=0.0909+-0.0066 top1_match_rate=0.9497+-0.0036
+lambda=1     W=60   n=  3591.6+-58.3   mean|C|=   5.737+-0.101   median|C|=   5.75+-0.44   unique_fraction=0.0087+-0.0014 top1_match_rate=0.9497+-0.0036
+lambda=1     W=120  n=  3591.6+-58.3   mean|C|=  10.382+-0.175   median|C|=  10.15+-0.37   unique_fraction=0.0002+-0.0002 top1_match_rate=0.9497+-0.0036
+lambda=1     W=300  n=  3591.6+-58.3   mean|C|=  23.906+-0.443   median|C|=  24.10+-0.64   unique_fraction=0.0000+-0.0000 top1_match_rate=0.9497+-0.0036
+
+lambda=2     W=1    n=  7196.6+-68.1   mean|C|=   1.161+-0.005   median|C|=   1.00+-0.00   unique_fraction=0.8516+-0.0045 top1_match_rate=0.9018+-0.0037
+lambda=2     W=2    n=  7196.6+-68.1   mean|C|=   1.320+-0.010   median|C|=   1.00+-0.00   unique_fraction=0.7261+-0.0068 top1_match_rate=0.9018+-0.0037
+lambda=2     W=5    n=  7196.6+-68.1   mean|C|=   1.799+-0.018   median|C|=   2.00+-0.00   unique_fraction=0.4498+-0.0066 top1_match_rate=0.9018+-0.0037
+lambda=2     W=10   n=  7196.6+-68.1   mean|C|=   2.598+-0.025   median|C|=   2.00+-0.00   unique_fraction=0.2026+-0.0064 top1_match_rate=0.9018+-0.0037
+lambda=2     W=30   n=  7196.6+-68.1   mean|C|=   5.789+-0.059   median|C|=   6.00+-0.00   unique_fraction=0.0087+-0.0012 top1_match_rate=0.9018+-0.0037
+lambda=2     W=60   n=  7196.6+-68.1   mean|C|=  10.524+-0.105   median|C|=  10.10+-0.31   unique_fraction=0.0001+-0.0001 top1_match_rate=0.9018+-0.0037
+lambda=2     W=120  n=  7196.6+-68.1   mean|C|=  19.873+-0.190   median|C|=  19.90+-0.31   unique_fraction=0.0000+-0.0000 top1_match_rate=0.9018+-0.0037
+lambda=2     W=300  n=  7196.6+-68.1   mean|C|=  46.987+-0.369   median|C|=  47.50+-0.51   unique_fraction=0.0000+-0.0000 top1_match_rate=0.9018+-0.0037
+
+total_records_simulated=277091 empty_candidate_records=0
+invariants checked per seed: |C_i|>=1; unique candidate == true partner; top1_match_rate >= unique_fraction
+top1_match_rate max spread over W at fixed lambda = 0
+note: for W >= max delta (1.0 s) the true partner is always in the window and widening W only adds
+farther candidates, so top1_match_rate is invariant in W across the swept range; it is set by lambda
+and the delay distribution. mean|C| and unique_fraction do depend on W.
+interpretation: a unique candidate makes the link deterministic; this residual channel is shared by any
+scheme that accepts reports one by one against a public spatiotemporal policy, and is not specific to
+the manuscript's construction. Mitigations (wider boxes, batching, delayed submission) are out of scope.

@@ -749,8 +749,8 @@ def fig11():
 
     fig = plt.figure(figsize=(W, 112 * MM))
     ax_a = fig.add_axes([0.072, 0.605, 0.890, 0.300])
-    ax_b = fig.add_axes([0.072, 0.150, 0.415, 0.290])
-    ax_c = fig.add_axes([0.575, 0.150, 0.387, 0.290])
+    ax_b = fig.add_axes([0.072, 0.205, 0.415, 0.235])
+    ax_c = fig.add_axes([0.575, 0.205, 0.387, 0.235])
 
     # (a) role-split latency of the three non-SNARK arms
     ax = ax_a
@@ -759,7 +759,7 @@ def fig11():
                            ("签发者侧", bbs["issuer_verify_and_sign_ns"]["mean"], VERM),
                            ("网关侧", bbs["gateway_verify_dedup_ns"]["mean"], GREEN)],
         "privacy_pass": [("参与者侧", pp["blind_ns"]["mean"] + pp["finalize_ns"]["mean"], BLUE),
-                         ("签发者侧", pp["issuer_evaluate_ns"]["mean"], VERM),
+                         ("签发者侧", pp["issuer_evaluate_ns"]["mean"] + pp["issuer_redeem_ns"]["mean"], VERM),
                          ("网关侧", pp["gateway_state_ns"]["mean"], GREEN)],
         "trusted_baseline": [("参与者侧", base["request_sign_ns"]["mean"], BLUE),
                              ("签发者侧", base["issuer_verify_and_sign_ns"]["mean"], VERM),
@@ -784,10 +784,10 @@ def fig11():
     ax.set_xlim(-0.62, 2.62)
     ax.set_xticks(x, labels, fontsize=7.6)
     ax.set_ylabel("挑战至受理总耗时 (ms)")
-    ax.set_title("(a) 非零知识三臂分角色耗时", loc="left")
+    ax.set_title("(a) 非 SNARK 三臂分角色耗时", loc="left")
     ax.grid(axis="x", visible=False)
     if pp["issuer_redeem_ns"]["mean"] > 0:
-        ax.annotate(f"Privacy Pass 另有签发者兑换 {pp['issuer_redeem_ns']['mean']:.3f} ms（第 4 次往返，已计入总耗时）",
+        ax.annotate(f"Privacy Pass 签发者侧含兑换 {pp['issuer_redeem_ns']['mean']:.3f} ms（额外交互，已计入总耗时）",
                     xy=(1, parts["privacy_pass"][0][1] + parts["privacy_pass"][1][1] / 2),
                     xytext=(-0.55, 17.2), ha="left",
                     arrowprops=dict(arrowstyle="-", lw=0.7, color=GREY,
@@ -819,12 +819,10 @@ def fig11():
 
     # (c) submission payload, all four arms
     ax = ax_c
-    sums = [bbs["component_sum_bytes"][0], pp["component_sum_bytes"][0],
+    sums = [bbs["component_sum_bytes"][0] + bbs["plaintext_bytes"][0],
+            pp["token_bytes"][0] + pp["nonce_ascii_bytes"][0],
             zk["component_sum_bytes"][0], base["component_sum_bytes"][0]]
-    notes = [f"{bbs['component_sum_bytes'][0]:,}\n另需报告明文\n{bbs['plaintext_bytes'][0]} B",
-             f"{pp['component_sum_bytes'][0]:,}",
-             f"{zk['component_sum_bytes'][0]:,}",
-             f"{base['component_sum_bytes'][0]:,}"]
+    notes = [f"{total:,}" for total in sums]
     ax.bar(gx, sums, width=0.56, color=gw_cols, edgecolor="white", linewidth=0.8, zorder=2)
     for i, v in enumerate(sums):
         ax.text(i, v + 40, notes[i], ha="center", va="bottom", fontsize=7.6,
@@ -833,25 +831,26 @@ def fig11():
     ax.set_xlim(-0.62, 3.62)
     ax.set_xticks(gx, ["BBS+ 凭证", "Privacy Pass\n令牌", "隐藏上下文\n活跃版", "可信签发\n基线"], fontsize=7.6)
     ax.set_ylabel("网关提交分量合计 (B)")
-    ax.set_title("(c) 单份提交通信量", loc="left")
+    ax.set_title("(c) 网关入口提交分量", loc="left")
     ax.grid(axis="x", visible=False)
 
     handles = [Rectangle((0, 0), 1, 1, facecolor=c, edgecolor="white")
                for c in (BLUE, VERM, GREEN)]
-    fig.legend(handles, ["参与者侧（签名/盲化/出示导出）", "签发者侧（验签与签名）", "网关侧（验证与查重）"],
+    fig.legend(handles, ["参与者侧（签名/盲化/出示导出）", "签发者侧（签发与兑换）", "网关侧（受理或字段检查）"],
                frameon=False, loc="lower center", ncol=3, bbox_to_anchor=(0.5, 0.500),
                fontsize=7.4, handlelength=1.1, handleheight=0.9,
                columnspacing=1.6, handletextpad=0.4)
-    footnote(fig, "四臂在同一进程、同一任务形状下顺序测量，每臂一次预热后测 30 次（nonsnark_baseline.log）；误差棒为样本标准差。\n"
+    footnote(fig, "四臂在同一进程、同一任务形状下顺序测量，每臂一次预热后测 30 次（nonsnark_baseline.log），误差棒为样本标准差。\n"
                   f"隐藏上下文活跃臂端到端 {zk['total_to_accept_ns']['mean']:.2f}±{zk['total_to_accept_ns']['sd']:.2f} ms，"
                   f"为 BBS+ 臂的 {zk['total_to_accept_ns']['mean'] / bbs['total_to_accept_ns']['mean']:.1f} 倍、"
-                  f"Privacy Pass 臂的 {zk['total_to_accept_ns']['mean'] / pp['total_to_accept_ns']['mean']:.1f} 倍，量程与 (a) 不同故不入柱。",
+                  f"Privacy Pass 臂的 {zk['total_to_accept_ns']['mean'] / pp['total_to_accept_ns']['mean']:.1f} 倍，量程与 (a) 不同故不入柱。\n"
+                  "(c) BBS+ 包含 40 B 明文。Privacy Pass 只计令牌与 nonce，兑换请求另计。",
              y=0.012)
 
     export(fig, "fig11_nonsnark_baseline",
-           "图 13 两条匿名非零知识基线与零知识臂的四臂对照：分角色耗时、网关侧代价与单份提交通信量。",
+           "图 13 四臂对照中的分角色耗时、网关侧代价与网关入口提交分量。",
            ["experiments/nonsnark_baseline.log"],
-           ["ns→ms；均值与样本标准差 ddof=1，n=30；(a) 参与者侧为请求签名与出示导出（BBS+）或盲化与令牌合成（Privacy Pass）之和；字节数取日志恒定整数"],
+           ["ns→ms；均值与样本标准差 ddof=1，n=30；(a) 参与者侧为请求签名与出示导出（BBS+）或盲化与令牌合成（Privacy Pass）之和；网关入口按原型实际调用参数计数：BBS+ 增计明文 40 B，Privacy Pass 只计令牌与 nonce"],
            "样本标准差，n=30；字节数为确定性计数",
            "零基线柱状/堆叠条；三面板量程各自独立且 (a) 不含零知识臂，量程差异已在图注与脚注声明；每柱直接标注数值；(b) 叠加逐次原始测量；颜色非唯一线索")
 
@@ -867,6 +866,10 @@ if __name__ == "__main__":
         print(f"\nfont/glyph warnings: {len(glyph)}")
         for g in glyph[:12]:
             print("  ", g)
-    (HERE / "figures_manifest.json").write_text(
-        json.dumps(MANIFEST, ensure_ascii=False, indent=1))
+    manifest_path = HERE / "figures_manifest.json"
+    if manifest_path.exists():
+        supplemental = json.loads(manifest_path.read_text()).get("fig14_residual_channel")
+        if supplemental is not None:
+            MANIFEST["fig14_residual_channel"] = supplemental
+    manifest_path.write_text(json.dumps(MANIFEST, ensure_ascii=False, indent=1))
     print("\nwrote figures_manifest.json")
