@@ -1,12 +1,23 @@
-# JNCA submission
+# Apaper manuscripts
 
-Active journal: **Journal of Network and Computer Applications** (Elsevier, elsarticle).
+## Pervasive and Mobile Computing manuscript
+
+**Privacy-Preserving Report-Bound Spatiotemporal Verification for Vehicular Crowdsensing**
+
+- [Latest English manuscript with updated Figures 1–3 (PDF)](paper_a/pmc_english_submission/readability/imagegen_figures/PMC_manuscript_imagegen_figures.pdf)
+- [Complete Elsevier LaTeX source (ZIP)](paper_a/pmc_english_submission/readability/imagegen_figures/PMC_LaTeX_imagegen_figures.zip)
+- [Chinese manuscript (Word)](chinese_draft/报告绑定时空验证_PMC中文投稿版.docx)
+- [Highlights](paper_a/pmc_english_submission/PMC_Highlights.docx) and [reproducibility materials](paper_a/pmc_english_submission/PMC_supplementary_code_and_results.zip)
+
+Extract the LaTeX source archive and run `latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript.tex`.
+
+## Journal of Network and Computer Applications manuscript
 
 Main manuscript: [paper_a/venue_jnca/manuscript.tex](paper_a/venue_jnca/manuscript.tex). The final Chinese-revised science and English translation are preserved, with JNCA bibliography additions and minimal table formatting changes.
 
 Standalone source code and experiments: https://github.com/js110/ZCRSC-PAPER
 
-Only the active submission's English LaTeX chapters, eight figures, bibliography, Highlights, cover letter and CI build are retained on main. The complete earlier JISA and Cybersecurity material, analysis assets and duplicated experiments remain in [archive/pre-jnca-20261018](https://github.com/js110/Apaper/tree/archive/pre-jnca-20261018), and are recoverable through Git history.
+The JNCA directory contains the English LaTeX chapters, eight figures, bibliography, Highlights, cover letter and CI build. The complete earlier JISA and Cybersecurity material, analysis assets and duplicated experiments remain in [archive/pre-jnca-20261018](https://github.com/js110/Apaper/tree/archive/pre-jnca-20261018), and are recoverable through Git history.
 
 Build: `cd paper_a/venue_jnca && latexmk -pdf -interaction=nonstopmode -halt-on-error manuscript.tex`. Requires standard TeX Live with elsarticle.cls, elsarticle-harv.bst and mathematics/graphics packages. CI produces manuscript.pdf and a submission source ZIP. Compiling the source ZIP requires the standard Elsevier elsarticle TeX Live package.
 
